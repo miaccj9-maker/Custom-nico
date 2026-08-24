@@ -1,0 +1,272 @@
+/* ============================================================
+   Avatar Cropper - 头像自由裁剪插件样式（纯黑白配色）
+   ============================================================ */
+
+/* ---- 裁剪横幅按钮（黑白风格） ---- */
+.ac-crop-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #1a1a1a;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+    text-align: center;
+}
+.ac-crop-banner:hover {
+    background: #000;
+    border-color: #ccc;
+}
+.ac-crop-banner:active { transform: translateY(1px); }
+.ac-crop-banner-icon { font-size: 18px; }
+.ac-crop-banner-text { flex: 1; }
+
+/* ---- 侧边栏角色头像裁剪按钮（黑白色，左下角避免遮挡token） ---- */
+.ac-crop-sidebar-btn {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    z-index: 10;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+.ac-crop-sidebar-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: #fff;
+}
+.ac-crop-sidebar-btn:active {
+    transform: translateY(1px);
+}
+
+/* ---- persona 头像裁剪按钮（和角色一样，左下角） ---- */
+.ac-crop-persona-avatar-btn {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    z-index: 10;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: background 0.15s;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+.ac-crop-persona-avatar-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================================
+   裁剪模态框（纯黑白配色）
+   ============================================================ */
+.ac-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    animation: ac-fade-in 0.2s ease;
+}
+@keyframes ac-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.ac-modal {
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    width: 90vw;
+    max-width: 680px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: ac-slide-up 0.25s ease;
+}
+@keyframes ac-slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.ac-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid #444;
+    background: #2a2a2a;
+    flex-shrink: 0;
+}
+.ac-title { font-size: 15px; font-weight: 600; color: #fff; }
+.ac-close-btn {
+    background: none; border: none;
+    color: #ccc;
+    font-size: 22px; line-height: 1;
+    cursor: pointer; padding: 2px 8px; border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+}
+.ac-close-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ---- 裁剪区域 ---- */
+.ac-crop-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: #000;
+    min-height: 300px;
+    overflow: hidden;
+}
+.ac-crop-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ac-crop-box {
+    position: relative;
+    overflow: hidden;
+}
+.ac-crop-image {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+    pointer-events: none;
+    user-select: none;
+    display: block;
+}
+
+/* ---- 遮罩（裁剪框外变暗） ---- */
+.ac-crop-mask {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+/* ---- 可拖动裁剪框 ---- */
+.ac-crop-selection {
+    position: absolute;
+    cursor: move;
+    box-sizing: border-box;
+}
+/* 虚线边框 + 三等分线 */
+.ac-selection-grid {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 2px dashed #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+    box-sizing: border-box;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+}
+
+/* ---- 8个调整把手（纯黑白） ---- */
+.ac-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 50%;
+    box-sizing: border-box;
+    z-index: 2;
+}
+.ac-handle-nw { top: -6px; left: -6px; cursor: nwse-resize; }
+.ac-handle-n  { top: -6px; left: 50%; margin-left: -6px; cursor: ns-resize; }
+.ac-handle-ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.ac-handle-e  { top: 50%; right: -6px; margin-top: -6px; cursor: ew-resize; }
+.ac-handle-se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+.ac-handle-s  { bottom: -6px; left: 50%; margin-left: -6px; cursor: ns-resize; }
+.ac-handle-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+.ac-handle-w  { top: 50%; left: -6px; margin-top: -6px; cursor: ew-resize; }
+
+/* ---- 控制区 ---- */
+.ac-controls {
+    padding: 12px 18px;
+    border-top: 1px solid #444;
+    background: #2a2a2a;
+    flex-shrink: 0;
+}
+.ac-tip-row {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.ac-tip {
+    font-size: 12px;
+    color: #aaa;
+}
+.ac-btn-row {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.ac-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-weight: 500;
+}
+.ac-btn-reset {
+    background: transparent;
+    color: #ccc;
+    border-color: #666;
+    margin-right: auto;
+}
+.ac-btn-reset:hover { background: rgba(255,255,255,0.08); }
+.ac-btn-cancel {
+    background: #555;
+    color: #ddd;
+}
+.ac-btn-cancel:hover { background: #666; }
+.ac-btn-confirm {
+    background: #000;
+    color: #fff;
+    border-color: #fff;
+}
+.ac-btn-confirm:hover { background: #333; }
+.ac-btn:active { transform: translateY(1px); }
+
+/* ---- 响应式 ---- */
+@media (max-width: 600px) {
+    .ac-modal { width: 96vw; max-height: 96vh; }
+    .ac-crop-area { min-height: 240px; padding: 10px; }
+    .ac-controls { padding: 10px 14px; }
+    .ac-btn { padding: 6px 12px; font-size: 12px; }
+}

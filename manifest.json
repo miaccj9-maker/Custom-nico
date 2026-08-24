@@ -1,0 +1,13 @@
+{
+  "display_name": "Avatar Cropper - 头像自由裁剪",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Doubao",
+  "version": "1.0.0",
+  "homePage": "",
+  "auto_update": false,
+  "minimum_client_version": "1.0.0"
+}
